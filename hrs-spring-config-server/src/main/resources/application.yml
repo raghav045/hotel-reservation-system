@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: spring-config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/raghav045/hrs-ms-config.git
+          username: raghav045
+          password: {GITHUB_TOKEN}
+          default-label: main
+          clone-on-start: true
+          search-paths: '{application},common'
+          refresh-rate: 300
+          basedir: /Users/raghusmac/Desktop/edureka-microservices/hotel-reservation-system/hrs-ms-config-cloned
+  security:
+    user:
+      name: config
+      password: '{cipher}c9914bc979b00dfb53134bc8caa1822205588b846999aa5c3a0e03f4380fad1e'
+  profiles:
+    active: dev
+server:
+  port: 8080
+
+#should be moved to env variable
+encrypt:
+  key: 7d8f9e2a1b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e
+
